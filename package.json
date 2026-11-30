@@ -1,0 +1,50 @@
+{
+  "name": "soundroom",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node --watch src/server.js",
+    "fastapi": "python -m uvicorn fastapi_app.main:app --host 0.0.0.0 --reload --port 8000",
+    "mobile": "start-mobile.bat",
+    "start": "node dist/server.js",
+    "build": "vite build && npm run build:server",
+    "build:server": "esbuild src/server.js --bundle --platform=node --format=esm --packages=external --outfile=dist/server.js",
+    "test": "node --test tests/audioSignature.test.js tests/authHash.test.js",
+    "preview": "vite preview",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "node prisma/seed.js",
+    "samples": "node scripts/make-samples.js"
+  },
+  "prisma": { "seed": "node prisma/seed.js" },
+  "dependencies": {
+    "@tanstack/react-query": "^5.59.0",
+    "@prisma/client": "^5.22.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.20",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.453.0",
+    "multer": "^2.0.2",
+    "postcss": "^8.4.47",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7",
+    "tailwindcss": "^3.4.14",
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "zustand": "^5.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "prisma": "^5.22.0"
+  }
+}
